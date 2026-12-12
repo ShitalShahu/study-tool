@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Study Tool</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+<body>
+<div class="hero">
+    <h1>📚 Study Tool</h1>
+    <p>Turn your class notes into flashcards and quizzes in seconds.</p>
+</div>
+
+<div class="steps">
+    <div class="step"><span>✍️</span>Paste notes</div>
+    <div class="step"><span>🃏</span>Flip cards</div>
+    <div class="step"><span>🏆</span>Take a quiz</div>
+</div>
+
+<h2>📂 Your saved sets</h2>
+<p class="empty" th:if="${#lists.isEmpty(sets)}">No saved sets yet. Create your first one below!</p>
+<ul class="sets">
+    <li th:each="s : ${sets}">
+        <a th:href="@{/set/{n}(n=${s})}" th:text="${s}"></a>
+        <form th:action="@{/delete/{n}(n=${s})}" method="post"
+              onsubmit="return confirm('Delete this set?');">
+            <button type="submit" class="delete">Delete</button>
+        </form>
+    </li>
+</ul>
+
+<h2>✨ Create a new set</h2>
+<div class="panel">
+    <p class="error" th:if="${error}" th:text="${error}"></p>
+    <form action="/create" method="post">
+        <label for="notes">Your notes</label>
+        <p class="hint">One note per line, like: word - meaning</p>
+        <textarea id="notes" name="notes" rows="8" th:text="${notes}"></textarea>
+        <button type="button" class="ghost" id="example">Try an example</button>
+
+        <div class="row">
+            <div>
+                <label for="language">Language / subject</label>
+                <input id="language" type="text" name="language" th:value="${language}" placeholder="e.g. Biology">
+            </div>
+            <div>
+                <label for="setName">Save as (optional)</label>
+                <input id="setName" type="text" name="setName" placeholder="e.g. Biology ch1">
+            </div>
+        </div>
+
+        <button type="submit" class="big">🚀 Create cards</button>
+    </form>
+</div>
+
+<script>
+    document.getElementById('example').onclick = function () {
+        document.getElementById('notes').value =
+            'Photosynthesis - The process plants use to make food from sunlight\n' +
+            'Chlorophyll - The green pigment that absorbs light\n' +
+            'Stomata - Tiny pores on leaves for gas exchange\n' +
+            'Xylem - Tissue that carries water up the plant\n' +
+            'Phloem - Tissue that carries food around the plant';
+        document.getElementById('language').value = 'Biology';
+    };
+</script>
+</body>
+</html>

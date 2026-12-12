@@ -1,0 +1,153 @@
+:root {
+    --primary: #6366f1;
+    --primary-dark: #4f46e5;
+    --accent: #ec4899;
+    --bg: #f5f3ff;
+    --card: #ffffff;
+    --text: #1f2937;
+    --muted: #6b7280;
+    --good: #16a34a;
+}
+* { box-sizing: border-box; }
+body {
+    font-family: "Segoe UI", system-ui, "Noto Sans", Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 16px 16px 48px;
+    line-height: 1.5;
+}
+h1 { color: var(--primary); text-align: center; }
+h2 { margin: 28px 0 12px; }
+a { color: var(--primary); }
+
+/* ----- Home page ----- */
+.hero {
+    background: linear-gradient(135deg, #6366f1, #ec4899);
+    color: #fff;
+    border-radius: 24px;
+    padding: 36px 20px;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(99, 102, 241, 0.35);
+}
+.hero h1 { color: #fff; font-size: 2.4em; margin: 0 0 8px; }
+.hero p { margin: 0; font-size: 1.1em; opacity: 0.95; }
+.steps {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin: 20px 0 8px;
+}
+.step {
+    background: var(--card);
+    border-radius: 16px;
+    padding: 16px 8px;
+    text-align: center;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    font-weight: 600;
+}
+.step span { display: block; font-size: 1.8em; margin-bottom: 4px; }
+.sets {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 12px;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+.sets li a {
+    display: block;
+    background: var(--card);
+    border-radius: 14px;
+    padding: 16px;
+    text-decoration: none;
+    font-weight: 600;
+    color: var(--text);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    border-left: 5px solid var(--accent);
+}
+.sets li a:hover { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12); }
+.empty { color: var(--muted); font-style: italic; }
+.panel {
+    background: var(--card);
+    border-radius: 20px;
+    padding: 20px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+}
+.panel label { font-weight: 600; display: block; margin: 14px 0 6px; }
+.row { display: flex; gap: 12px; flex-wrap: wrap; }
+.row > div { flex: 1; min-width: 180px; }
+.hint { color: var(--muted); font-size: 0.9em; margin: 0 0 6px; }
+.error {
+    background: #fee2e2;
+    color: #b91c1c;
+    padding: 10px 14px;
+    border-radius: 10px;
+    font-weight: 600;
+}
+
+/* ----- Shared ----- */
+textarea, input[type="text"] {
+    width: 100%;
+    padding: 12px 14px;
+    border: 2px solid #e5e7eb;
+    border-radius: 12px;
+    font: inherit;
+    background: #fff;
+}
+textarea:focus, input:focus { outline: none; border-color: var(--primary); }
+button {
+    background: var(--primary);
+    color: #fff;
+    border: 0;
+    border-radius: 12px;
+    padding: 12px 18px;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    margin: 4px 4px 4px 0;
+}
+button:hover { background: var(--primary-dark); }
+button:disabled { opacity: 0.6; cursor: default; }
+button.big { width: 100%; font-size: 1.1em; padding: 14px; margin-top: 16px; }
+button.ghost { background: #eef2ff; color: var(--primary-dark); }
+button.ghost:hover { background: #e0e7ff; }
+
+/* ----- Cards and quiz ----- */
+#question, #qText {
+    background: var(--card);
+    border-radius: 16px;
+    padding: 28px 16px;
+    text-align: center;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+#answer {
+    min-height: 1.5em;
+    text-align: center;
+    font-size: 1.2em;
+    font-weight: 600;
+    color: var(--good);
+}
+#counter, #qCounter { text-align: center; color: var(--muted); }
+#options button {
+    display: block;
+    width: 100%;
+    background: #fff;
+    color: var(--text);
+    border: 2px solid #e5e7eb;
+    text-align: left;
+}
+#options button:hover:not(:disabled) {
+    border-color: var(--primary);
+    background: #eef2ff;
+}
+#feedback { font-weight: 600; text-align: center; }
+.sets li form { margin: 6px 0 0; }
+button.delete {
+    background: #fee2e2;
+    color: #b91c1c;
+    padding: 4px 12px;
+    font-size: 0.85em;
+}
+button.delete:hover { background: #fecaca; }

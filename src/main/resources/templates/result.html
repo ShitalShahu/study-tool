@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Your cards</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+<body>
+<h1>Flashcards</h1>
+<p>Language: <span th:text="${language}"></span></p>
+<p th:if="${#lists.isEmpty(cards)}">No valid cards found. Use one line per note: word - meaning</p>
+
+<div id="deck" style="display:none">
+        <span th:each="card : ${cards}"
+              th:attr="data-q=${card.question},data-a=${card.answer}"></span>
+</div>
+
+<div id="player" th:unless="${#lists.isEmpty(cards)}">
+    <p id="counter"></p>
+    <h2 id="question"></h2>
+    <p id="answer"></p>
+    <button id="prev">Previous</button>
+    <button id="show">Show answer</button>
+    <button id="next">Next</button>
+    <p><button id="startQuiz">Start quiz</button></p>
+    <p id="quizMsg"></p>
+</div>
+
+<div id="quiz" style="display:none">
+    <p id="qCounter"></p>
+    <h2 id="qText"></h2>
+    <div id="options"></div>
+    <p id="feedback"></p>
+    <button id="qNext" style="display:none">Next question</button>
+    <div id="finalBox" style="display:none">
+        <h2 id="finalScore"></h2>
+        <button id="retry">Try again</button>
+        <button id="backCards">Back to cards</button>
+    </div>
+</div>
+
+<p><a href="/">Back</a></p>
+
+<script>
+    var spans = document.querySelectorAll('#deck span');
+    var cards = [];
+    for (var k = 0; k < spans.length; k++) {
+        cards.push({ q: spans[k].dataset.q, a: spans[k].dataset.a });
+    }
+
+    function shuffle(arr) {
+        var a = arr.slice();
+        for (var x = a.length - 1; x > 0; x--) {
+            var y = Math.floor(Math.random() * (x + 1));
+            var t = a[x]; a[x] = a[y]; a[y] = t;
+        }
+        return a;
+    }
+
+    function byId(id) { return document.getElementById(id); }
+
+    // ----- Flashcards -----
+    var i = 0;
+    function render() {
+        byId('counter').textContent = 'Card ' + (i + 1) + ' of ' + cards.length;
+        byId('question').textContent = cards[i].q;
+        byId('answer').textContent = '';
+    }
+
+    if (cards.length > 0) {
+        byId('show').onclick = function () { byId('answer').textContent = cards[i].a; };
+        byId('next').onclick = function () { i = (i + 1) % cards.length; render(); };
+        byId('prev').onclick = function () { i = (i - 1 + cards.length) % cards.length; render(); };
+        byId('startQuiz').onclick = startQuiz;
+        byId('retry').onclick = startQuiz;
+        byId('backCards').onclick = function () {
+            byId('quiz').style.display = 'none';
+            byId('player').style.display = 'block';
+        };
+        byId('qNext').onclick = function () { qi++; showQuestion(); };
+        render();
+    }
+
+    // ----- Quiz -----
+    var order = [];
+    var qi = 0;
+    var score = 0;
+
+    function startQuiz() {
+        if (cards.length < 2) {
+            byId('quizMsg').textContent = 'Add at least 2 cards to take a quiz.';
+            return;
+        }
+        byId('quizMsg').textContent = '';
+        order = shuffle(cards);
+        qi = 0;
+        score = 0;
+        byId('player').style.display = 'none';
+        byId('quiz').style.display = 'block';
+        showQuestion();
+    }
+
+    function showQuestion() {
+        byId('feedback').textContent = '';
+        byId('qNext').style.display = 'none';
+        byId('finalBox').style.display = 'none';
+
+        if (qi >= order.length) {
+            byId('qCounter').textContent = '';
+            byId('qText').textContent = '';
+            byId('options').innerHTML = '';
+            byId('finalScore').textContent = 'Final score: ' + score + ' / ' + order.length;
+            byId('finalBox').style.display = 'block';
+            return;
+        }
+
+        var card = order[qi];
+        byId('qCounter').textContent = 'Question ' + (qi + 1) + ' of ' + order.length;
+        byId('qText').textContent = card.q;
+
+        // wrong answers come from other cards; fewer options if not enough cards
+        var others = [];
+        for (var n = 0; n < cards.length; n++) {
+            if (cards[n].a !== card.a && others.indexOf(cards[n].a) === -1) {
+                others.push(cards[n].a);
+            }
+        }
+        var choices = shuffle([card.a].concat(shuffle(others).slice(0, 3)));
+
+        var box = byId('options');
+        box.innerHTML = '';
+        choices.forEach(function (text) {
+            var b = document.createElement('button');
+            b.textContent = text;
+            b.style.display = 'block';
+            b.style.margin = '6px 0';
+            b.onclick = function () {
+                var all = box.querySelectorAll('button');
+                for (var m = 0; m < all.length; m++) { all[m].disabled = true; }
+                if (text === card.a) {
+                    score++;
+                    byId('feedback').textContent = 'Correct!';
+                } else {
+                    byId('feedback').textContent = 'Wrong. Correct answer: ' + card.a;
+                }
+                byId('qNext').textContent = (qi === order.length - 1) ? 'See score' : 'Next question';
+                byId('qNext').style.display = 'inline-block';
+            };
+            box.appendChild(b);
+        });
+    }
+</script>
+</body>
+</html>
