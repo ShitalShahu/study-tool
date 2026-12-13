@@ -26,3 +26,16 @@ Built with Java, Spring Boot, Thymeleaf, HTML, CSS and JavaScript.
 - Parsing text into objects
 - File storage with Java NIO
 - Building a responsive UI with CSS
+- ## How it works
+1. The browser sends the notes to a Spring Boot controller
+2. Each line is split at the first `-` into a question and an answer
+3. Thymeleaf shows the cards, and JavaScript runs the flip and quiz
+4. Saved sets are stored as UTF-8 text files in a `studysets` folder
+
+## Limitations and future work
+- No user accounts, so all saved sets are shared
+- Plain-text storage (a database would scale better)
+- Ideas: edit sets, shuffle cards, track wrong answers
+
+## About this project
+Built as a learning project with help from an AI assistant. I set up the environment, tested and debugged the app, and learned how each part works.
